@@ -862,13 +862,13 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
 </p>
    <h1 class="no-ref p-name" id="title">WebGPU Shading Language</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#ED">Editor’s Draft</a>,
-    <time class="dt-updated" datetime="2026-11-17">17 November 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-11">11 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
      <dl>
       <dt>This version:
-      <dd><a class="u-url" href="https://gpuweb.github.io/gpuweb/wgsl/">https://gpuweb.github.io/gpuweb/wgsl/</a><br><a href="https://github.com/gpuweb/gpuweb/blob/d178d9145ab1652ec933e71a8c30e8f6470f00a3/wgsl/index.bs">https://github.com/gpuweb/gpuweb/blob/d178d9145ab1652ec933e71a8c30e8f6470f00a3/wgsl/index.bs</a>
+      <dd><a class="u-url" href="https://gpuweb.github.io/gpuweb/wgsl/">https://gpuweb.github.io/gpuweb/wgsl/</a><br><a href="https://github.com/gpuweb/gpuweb/blob/e868a14cc11c83fed872cbae9fefbe1b0a13560a/wgsl/index.bs">https://github.com/gpuweb/gpuweb/blob/e868a14cc11c83fed872cbae9fefbe1b0a13560a/wgsl/index.bs</a>
       <dt>Latest published version:
       <dd><a href="https://www.w3.org/TR/WGSL/">https://www.w3.org/TR/WGSL/</a>
       <dt>Feedback:
@@ -5053,11 +5053,11 @@ A type is <dfn class="dfn-paneled" data-dfn-for="type" data-dfn-type="dfn" data-
      <p>Instead <a data-link-type="dfn" href="#overload-resolution" id="ref-for-overload-resolution">overload resolution</a> applies, considering three possible overloads and <a data-link-type="dfn" href="#feasible-automatic-conversion" id="ref-for-feasible-automatic-conversion⑤">feasible automatic conversions</a>:</p>
      <ul>
       <li data-md>
-       <p><a data-link-type="dfn" href="#abstractint" id="ref-for-abstractint①①">AbstractInt</a> to <a data-link-type="dfn" href="#abstractfloat" id="ref-for-abstractfloat①⓪">AbstractFloat</a>. (Conversion rank 4)</p>
+       <p><a data-link-type="dfn" href="#abstractint" id="ref-for-abstractint①①">AbstractInt</a> to <a data-link-type="dfn" href="#abstractfloat" id="ref-for-abstractfloat①⓪">AbstractFloat</a>. (Conversion rank 5)</p>
       <li data-md>
-       <p><a data-link-type="dfn" href="#abstractint" id="ref-for-abstractint①②">AbstractInt</a> to <a data-link-type="dfn" href="#f32" id="ref-for-f32⑤">f32</a>. (Conversion rank 5)</p>
+       <p><a data-link-type="dfn" href="#abstractint" id="ref-for-abstractint①②">AbstractInt</a> to <a data-link-type="dfn" href="#f32" id="ref-for-f32⑤">f32</a>. (Conversion rank 6)</p>
       <li data-md>
-       <p><a data-link-type="dfn" href="#abstractint" id="ref-for-abstractint①③">AbstractInt</a> to <a data-link-type="dfn" href="#f16" id="ref-for-f16⑤">f16</a>. (Conversion rank 6)</p>
+       <p><a data-link-type="dfn" href="#abstractint" id="ref-for-abstractint①③">AbstractInt</a> to <a data-link-type="dfn" href="#f16" id="ref-for-f16⑤">f16</a>. (Conversion rank 7)</p>
      </ul>
     <li data-md>
      <p>The resulting computation occurs as an <a data-link-type="dfn" href="#abstractfloat" id="ref-for-abstractfloat①①">AbstractFloat</a> (e.g. <code>log2(32.0)</code>).</p>
@@ -5072,11 +5072,11 @@ A type is <dfn class="dfn-paneled" data-dfn-for="type" data-dfn-type="dfn" data-
      <p>However, using feasible automatic conversions, there are three potential overloads:</p>
      <ul>
       <li data-md>
-       <p><code>1</code> is converted to <a data-link-type="dfn" href="#abstractfloat" id="ref-for-abstractfloat①③">AbstractFloat</a> value <code>1.0</code> (rank 4) and <code>2.5</code> remains an <a data-link-type="dfn" href="#abstractfloat" id="ref-for-abstractfloat①④">AbstractFloat</a> (rank 0).</p>
+       <p><code>1</code> is converted to <a data-link-type="dfn" href="#abstractfloat" id="ref-for-abstractfloat①③">AbstractFloat</a> value <code>1.0</code> (rank 5) and <code>2.5</code> remains an <a data-link-type="dfn" href="#abstractfloat" id="ref-for-abstractfloat①④">AbstractFloat</a> (rank 0).</p>
       <li data-md>
-       <p><code>1</code> is converted to <a data-link-type="dfn" href="#f32" id="ref-for-f32⑥">f32</a> value <code>1.0f</code> (rank 5) and <code>2.5</code> is converted to <a data-link-type="dfn" href="#f32" id="ref-for-f32⑦">f32</a> value <code>2.5f</code> (rank 1).</p>
+       <p><code>1</code> is converted to <a data-link-type="dfn" href="#f32" id="ref-for-f32⑥">f32</a> value <code>1.0f</code> (rank 6) and <code>2.5</code> is converted to <a data-link-type="dfn" href="#f32" id="ref-for-f32⑦">f32</a> value <code>2.5f</code> (rank 1).</p>
       <li data-md>
-       <p><code>1</code> is converted to <a data-link-type="dfn" href="#f16" id="ref-for-f16⑥">f16</a> value <code>1.0f</code> (rank 6) and <code>2.5</code> is converted to <a data-link-type="dfn" href="#f16" id="ref-for-f16⑦">f16</a> value <code>2.5h</code> (rank 2).</p>
+       <p><code>1</code> is converted to <a data-link-type="dfn" href="#f16" id="ref-for-f16⑥">f16</a> value <code>1.0h</code> (rank 7) and <code>2.5</code> is converted to <a data-link-type="dfn" href="#f16" id="ref-for-f16⑦">f16</a> value <code>2.5h</code> (rank 2).</p>
      </ul>
     <li data-md>
      <p>The first overload is the <a data-link-type="dfn" href="#preferable-candidate" id="ref-for-preferable-candidate②">preferable candidate</a> and type checking succeeds.</p>
@@ -5128,8 +5128,8 @@ A type is <dfn class="dfn-paneled" data-dfn-for="type" data-dfn-type="dfn" data-
        <p>Wrapping occurs.</p>
      </ul>
    </ul>
-   <div class="example literals no-marker" id="example-b2e7e57e">
-    <a class="self-link" href="#example-b2e7e57e"></a>
+   <div class="example literals no-marker" id="example-7d47a1c9">
+    <a class="self-link" href="#example-7d47a1c9"></a>
     <div class="marker">EXAMPLE: Type inference for literals</div>
 <pre class="highlight"><c- c1>// Explicitly-typed unsigned integer literal.</c->
 <c- a>var</c-> <c- n>u32_1</c-> <c- o>=</c-> <c- mi>1u</c-><c- p>;</c-> <c- c1>// variable holds a u32</c->
@@ -5148,15 +5148,15 @@ A type is <dfn class="dfn-paneled" data-dfn-for="type" data-dfn-type="dfn" data-
 <c- c1>// interpreted as an i32 value:</c->
 <c- c1>//   Initializer for a let-declaration must be constructible (or pointer).</c->
 <c- c1>//   The most preferred automatic conversion from AbstractInt to a constructible type</c->
-<c- c1>//   is AbstractInt to i32, with conversion rank 2.  So '1' is inferred as i32.</c->
+<c- c1>//   is AbstractInt to i32, with conversion rank 3.  So '1' is inferred as i32.</c->
 <c- a>let</c-> <c- n>some_i32</c-> <c- o>=</c-> <c- mi>1</c-><c- p>;</c-> <c- c1>// like let some_i32: i32 = 1i;</c->
 
 <c- c1>// Inferred from declaration type.</c->
-<c- a>var</c-> <c- n>i32_from_type</c-> <c- p>:</c-> i32 <c- o>=</c-> <c- mi>1</c-><c- p>;</c-> <c- c1>// variable holds i32.  AbstractInt to i32, conversion rank 2</c->
-<c- a>var</c-> <c- n>u32_from_type</c-> <c- p>:</c-> u32 <c- o>=</c-> <c- mi>1</c-><c- p>;</c-> <c- c1>// variable holds u32.  AbstractInt to u32, conversion rank 3</c->
+<c- a>var</c-> <c- n>i32_from_type</c-> <c- p>:</c-> i32 <c- o>=</c-> <c- mi>1</c-><c- p>;</c-> <c- c1>// variable holds i32.  AbstractInt to i32, conversion rank 3</c->
+<c- a>var</c-> <c- n>u32_from_type</c-> <c- p>:</c-> u32 <c- o>=</c-> <c- mi>1</c-><c- p>;</c-> <c- c1>// variable holds u32.  AbstractInt to u32, conversion rank 4</c->
 
 <c- c1>// Unsuffixed integer literal can convert to floating point when needed:</c->
-<c- c1>//   Automatically convert AbstractInt to f32, with conversion rank 5.</c->
+<c- c1>//   Automatically convert AbstractInt to f32, with conversion rank 6.</c->
 <c- a>var</c-> <c- n>f32_promotion</c-> <c- p>:</c-> f32 <c- o>=</c-> <c- mi>1</c-><c- p>;</c-> <c- c1>// variable holds f32</c->
 
 <c- c1>// Invalid: no feasible conversion from floating point to integer</c->
@@ -5220,7 +5220,7 @@ A type is <dfn class="dfn-paneled" data-dfn-for="type" data-dfn-type="dfn" data-
 
 <c- c1>// Initializer for a let-declaration must be constructible (or pointer).</c->
 <c- c1>// The most preferred automatic conversion from AbstractInt to a constructible type</c->
-<c- c1>// is AbstractInt to i32, with conversion rank 2.  So '1' is inferred as i32.</c->
+<c- c1>// is AbstractInt to i32, with conversion rank 3.  So '1' is inferred as i32.</c->
 <c- a>let</c-> <c- n>some_i32</c-> <c- o>=</c-> <c- mi>1</c-><c- p>;</c-> <c- c1>// like let some_i32: i32 = 1i;</c->
 
 <c- a>let</c-> <c- n>some_f32</c-> <c- p>:</c-> f32 <c- o>=</c-> <c- n>some_i32</c-><c- p>;</c-> <c- c1>// Type error: i32 cannot be assigned to f32</c->
@@ -16734,12 +16734,12 @@ where compatibility is defined by the following table.</p>
       
       <td rowspan="3"><code class="idl"><a data-link-type="idl" href="https://gpuweb.github.io/gpuweb/#enumdef-gpustoragetextureaccess" id="ref-for-enumdef-gpustoragetextureaccess">GPUStorageTextureAccess</a></code>
       
-      <td><code class="idl"><a data-link-type="idl" href="https://gpuweb.github.io/gpuweb/#dom-gpustoragetextureaccess-write-only" id="ref-for-dom-gpustoragetextureaccess-write-only">"write-only"</a></code>
+      <td><code class="idl"><a data-link-type="idl" href="https://gpuweb.github.io/gpuweb/#dom-gpustoragetextureaccess-write-only" id="ref-for-dom-gpustoragetextureaccess-write-only">"write-only"</a></code> or <code class="idl"><a data-link-type="idl" href="https://gpuweb.github.io/gpuweb/#dom-gpustoragetextureaccess-read-write" id="ref-for-dom-gpustoragetextureaccess-read-write">"read-write"</a></code>
   
      <tr>
       <td><a data-link-type="dfn" href="#type-read-write-storage-texture" id="ref-for-type-read-write-storage-texture①">read-write storage texture</a>
       
-      <td><code class="idl"><a data-link-type="idl" href="https://gpuweb.github.io/gpuweb/#dom-gpustoragetextureaccess-read-write" id="ref-for-dom-gpustoragetextureaccess-read-write">"read-write"</a></code>
+      <td><code class="idl"><a data-link-type="idl" href="https://gpuweb.github.io/gpuweb/#dom-gpustoragetextureaccess-read-write" id="ref-for-dom-gpustoragetextureaccess-read-write①">"read-write"</a></code>
   
      <tr>
       <td><a data-link-type="dfn" href="#type-read-only-storage-texture" id="ref-for-type-read-only-storage-texture">read-only storage texture</a>
@@ -16918,22 +16918,22 @@ In the following code sample:
       <tr>
        <td>1024
        <td>31
-       <td><a data-link-type="dfn" href="#truncate" id="ref-for-truncate⑧">truncate</a>( ( 1024 - 16 ) ÷ 32) )
+       <td><a data-link-type="dfn" href="#truncate" id="ref-for-truncate⑧">truncate</a>( ( 1024 - 16 ) ÷ 32 )
   
       <tr>
        <td>1025
        <td>31
-       <td><a data-link-type="dfn" href="#truncate" id="ref-for-truncate⑨">truncate</a>( ( 1025 - 16 ) ÷ 32) )
+       <td><a data-link-type="dfn" href="#truncate" id="ref-for-truncate⑨">truncate</a>( ( 1025 - 16 ) ÷ 32 )
   
       <tr>
        <td>1039
        <td>31
-       <td><a data-link-type="dfn" href="#truncate" id="ref-for-truncate①⓪">truncate</a>( ( 1039 - 16 ) ÷ 32) )
+       <td><a data-link-type="dfn" href="#truncate" id="ref-for-truncate①⓪">truncate</a>( ( 1039 - 16 ) ÷ 32 )
   
       <tr>
        <td>1040
        <td>32
-       <td><a data-link-type="dfn" href="#truncate" id="ref-for-truncate①①">truncate</a>( ( 1040 - 16 ) ÷ 32) )
+       <td><a data-link-type="dfn" href="#truncate" id="ref-for-truncate①①">truncate</a>( ( 1040 - 16 ) ÷ 32 )
 
     </table>
    </div>
@@ -28119,12 +28119,12 @@ with the value <code>v</code>, and returns the original value stored in the atom
    <p>Returns a two member structure, where the first member, <code>old_value</code>, is the
 original value of the atomic object before the operation and the second member, <code>exchanged</code>, is
 whether or not the comparison succeeded.</p>
-   <div class="example global-scope no-marker wgsl" id="example-d387c391">
-    <a class="self-link" href="#example-d387c391"></a>
+   <div class="example global-scope no-marker wgsl" id="example-a2243c9f">
+    <a class="self-link" href="#example-a2243c9f"></a>
     <div class="marker">EXAMPLE: Operation of atomic compare exchange as a function</div>
 <pre class="highlight"><c- c1>// All operations are performed atomically</c->
 <c- k>fn</c-> <c- n>atomicCompareExchangeWeak</c-><c- p>(</c-><c- n>atomic_ptr</c-><c- p>:</c-> ptr<c- o>&lt;</c-><c- n>AS</c-><c- p>,</c-> atomic<c- o>&lt;</c-><c- n>T</c-><c- o>></c-><c- p>,</c-> read_write<c- o>></c-><c- p>,</c-> <c- n>cmp</c-> <c- p>:</c-> <c- n>T</c-><c- p>,</c-> <c- n>v</c-> <c- p>:</c-> <c- n>T</c-><c- p>)</c-> <c- p>-></c->
-  <c- n>_atomic_compare_exchange_result</c-><c- o>&lt;</c-><c- n>T</c-><c- o>></c-> <c- p>{</c->
+  <c- n>__atomic_compare_exchange_result</c-><c- o>&lt;</c-><c- n>T</c-><c- o>></c-> <c- p>{</c->
   <c- a>let</c-> <c- n>old</c-> <c- o>=</c-> <c- o>*</c-><c- n>atomic_ptr</c-><c- p>;</c->
   <c- c1>// This comparison may spuriously fail.</c->
   <c- a>let</c-> <c- n>comparison</c-> <c- o>=</c-> <c- n>old</c-> <c- o>==</c-> <c- n>cmp</c-><c- p>;</c->
@@ -29725,8 +29725,8 @@ the <a data-link-type="dfn" href="#root-identifier" id="ref-for-root-identifier�
 + <a data-link-type="dfn" href="#arrayoffset" id="ref-for-arrayoffset⑥">ArrayOffset</a>(<code>T</code>) <a data-link-type="dfn" href="#behavioral-requirements" id="ref-for-behavioral-requirements⑤⑤">will</a> be used for <code>size</code>.</p>
        </ul>
    </table>
-   <div class="example no-marker wgsl" id="example-429c46b8">
-    <a class="self-link" href="#example-429c46b8"></a>
+   <div class="example no-marker wgsl" id="example-1339138b">
+    <a class="self-link" href="#example-1339138b"></a>
     <div class="marker">EXAMPLE: WGSL bufferArrayView usage</div>
 <pre class="highlight"><c- k>requires</c-> <c- n>buffer_view</c-><c- p>;</c->
 
@@ -29742,12 +29742,12 @@ the <a data-link-type="dfn" href="#root-identifier" id="ref-for-root-identifier�
 <c- nd>@group</c-><c- p>(</c-><c- mi>0</c-><c- p>)</c-> <c- nd>@binding</c-><c- p>(</c-><c- mi>0</c-><c- p>)</c-> <c- a>var</c-><c- o>&lt;</c->uniform<c- o>></c-> <c- n>in</c-> <c- p>:</c-> <c- n>buffer</c-><c- o>&lt;</c-><c- n>size</c-><c- o>></c-><c- p>;</c->
 <c- nd>@group</c-><c- p>(</c-><c- mi>0</c-><c- p>)</c-> <c- nd>@binding</c-><c- p>(</c-><c- mi>1</c-><c- p>)</c-> <c- a>var</c-><c- o>&lt;</c->storage<c- p>,</c-> read_write<c- o>></c-> <c- n>out</c-><c- p>:</c-> array<c- o>&lt;</c->u32<c- p>,</c-> <c- n>N</c-><c- o>></c-><c- p>;</c->
 
-<c- k>fn</c-> <c- n>foo</c-><c- p>(</c-><c- n>offsets</c-> <c- p>:</c-> u32<c- p>)</c-> <c- p>{</c->
+<c- k>fn</c-> <c- n>foo</c-><c- p>(</c-><c- n>offset</c-> <c- p>:</c-> u32<c- p>)</c-> <c- p>{</c->
   <c- c1>// Read a strided array from in and copy it unstrided to out.</c->
   <c- a>var</c-> <c- n>tmp</c-> <c- p>:</c-> array<c- o>&lt;</c->u32<c- p>,</c-> <c- n>N</c-><c- o>></c-><c- p>;</c->
   <c- a>let</c-> <c- n>view</c-> <c- o>=</c-> <c- n>bufferArrayView</c-><c- o>&lt;</c->array<c- o>&lt;</c-><c- n>strided_u32</c-><c- o>>></c-><c- p>(</c-><c- o>&amp;</c-><c- n>in</c-><c- p>,</c-> <c- n>offset</c-><c- p>,</c-> <c- n>stride</c-> <c- o>*</c-> <c- n>N</c-><c- p>);</c->
   <c- k>for</c-> <c- p>(</c-><c- a>var</c-> <c- n>i</c-> <c- o>=</c-> <c- mi>0</c-><c- p>;</c-> <c- n>i</c-> <c- o>&lt;</c-> <c- n>N</c-><c- p>;</c-> <c- n>i</c-><c- o>++</c-><c- p>)</c-> <c- p>{</c->
-    <c- n>tmp</c-><c- p>[</c-><c- n>i</c-><c- p>]</c-> <c- o>=</c-> <c- p>(</c-><c- o>*</c-><c- n>view</c-><c- p>)[</c-><c- n>i</c-><c- p>];</c->
+    <c- n>tmp</c-><c- p>[</c-><c- n>i</c-><c- p>]</c-> <c- o>=</c-> <c- p>(</c-><c- o>*</c-><c- n>view</c-><c- p>)[</c-><c- n>i</c-><c- p>].</c-><c- n>a</c-><c- p>;</c->
   <c- p>}</c->
   <c- n>out</c-> <c- o>=</c-> <c- n>tmp</c-><c- p>;</c->
 <c- p>}</c->
@@ -32277,7 +32277,7 @@ let dfnPanelData = {
 "e7854f49": {"dfnID":"e7854f49","dfnText":"GPUCompareFunction","external":true,"refSections":[{"refs":[{"id":"ref-for-enumdef-gpucomparefunction"}],"title":"6.6. Texture and Sampler Types"}],"url":"https://gpuweb.github.io/gpuweb/#enumdef-gpucomparefunction"},
 "e78fb607": {"dfnID":"e78fb607","dfnText":"UAX31 Grammar","external":true,"refSections":[{"refs":[{"id":"ref-for-D1"}],"title":"3.7. Identifiers"}],"url":"https://www.unicode.org/reports/tr31/tr31-35.html#D1"},
 "e7e53078": {"dfnID":"e7e53078","dfnText":"\"cube\"","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-gputextureviewdimension-cube"}],"title":"6.6.2. Sampled Texture Types"},{"refs":[{"id":"ref-for-dom-gputextureviewdimension-cube\u2460"}],"title":"6.6.6. Depth Texture Types"}],"url":"https://gpuweb.github.io/gpuweb/#dom-gputextureviewdimension-cube"},
-"e918eea8": {"dfnID":"e918eea8","dfnText":"\"read-write\"","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-gpustoragetextureaccess-read-write"}],"title":"13.3.3. Resource Layout Compatibility"}],"url":"https://gpuweb.github.io/gpuweb/#dom-gpustoragetextureaccess-read-write"},
+"e918eea8": {"dfnID":"e918eea8","dfnText":"\"read-write\"","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-gpustoragetextureaccess-read-write"},{"id":"ref-for-dom-gpustoragetextureaccess-read-write\u2460"}],"title":"13.3.3. Resource Layout Compatibility"}],"url":"https://gpuweb.github.io/gpuweb/#dom-gpustoragetextureaccess-read-write"},
 "edb8de1b": {"dfnID":"edb8de1b","dfnText":"clip space coordinates","external":true,"refSections":[{"refs":[{"id":"ref-for-clip-space-coordinates"}],"title":"13.3.1.1.10. position"}],"url":"https://gpuweb.github.io/gpuweb/#clip-space-coordinates"},
 "effective-value-type": {"dfnID":"effective-value-type","dfnText":"effective-value-type","external":false,"refSections":[{"refs":[{"id":"ref-for-effective-value-type"}],"title":"4.1.2. Language Extensions"},{"refs":[{"id":"ref-for-effective-value-type\u2460"}],"title":"6.4. Enumeration Types"},{"refs":[{"id":"ref-for-effective-value-type\u2461"},{"id":"ref-for-effective-value-type\u2462"}],"title":"7. Variable and Value Declarations"},{"refs":[{"id":"ref-for-effective-value-type\u2463"}],"title":"7.2.1. const Declarations"},{"refs":[{"id":"ref-for-effective-value-type\u2464"}],"title":"7.2.2. override Declarations"},{"refs":[{"id":"ref-for-effective-value-type\u2465"}],"title":"7.2.3. let Declarations"},{"refs":[{"id":"ref-for-effective-value-type\u2466"},{"id":"ref-for-effective-value-type\u2467"},{"id":"ref-for-effective-value-type\u2468"}],"title":"7.3. var Declarations"},{"refs":[{"id":"ref-for-effective-value-type\u2460\u24ea"}],"title":"15.2.4. Pointer Desugaring"},{"refs":[{"id":"ref-for-effective-value-type\u2460\u2460"},{"id":"ref-for-effective-value-type\u2460\u2461"},{"id":"ref-for-effective-value-type\u2460\u2462"}],"title":"15.2.5. Function-scope Variable Value Analysis"}],"url":"#effective-value-type"},
 "element-count": {"dfnID":"element-count","dfnText":"element count","external":false,"refSections":[{"refs":[{"id":"ref-for-element-count"},{"id":"ref-for-element-count\u2460"}],"title":"6.2.13. Fixed-Footprint Types"},{"refs":[{"id":"ref-for-element-count\u2461"}],"title":"7. Variable and Value Declarations"},{"refs":[{"id":"ref-for-element-count\u2462"}],"title":"7.3. var Declarations"},{"refs":[{"id":"ref-for-element-count\u2463"}],"title":"8.5. Composite Value Decomposition Expressions"},{"refs":[{"id":"ref-for-element-count\u2464"}],"title":"13.3. Shader Interface"},{"refs":[{"id":"ref-for-element-count\u2465"}],"title":"14.3. Address Spaces"},{"refs":[{"id":"ref-for-element-count\u2466"}],"title":"17.1.2.1. array"}],"url":"#element-count"},
